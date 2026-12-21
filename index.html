@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KINTEK SELLING SYSTEM - គ្រប់គ្រងឯកសារអាជីវកម្ម</title>
+    <title>KINTEK & IMPRO TEK - គ្រប់គ្រងឯកសារអាជីវកម្ម</title>
     <!-- Google Fonts: Kantumruy Pro for crisp Khmer typography & Inter for English/Numbers -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -136,21 +136,21 @@
 
     <!-- Confirm Modal -->
     <div id="confirmModal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 no-print">
-        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 border border-slate-200">
+        <div class="bg-white rounded-lg shadow-xl max-w-sm w-full p-6 border border-slate-200">
             <h3 id="confirmTitle" class="text-lg font-bold text-slate-900 mb-2">បញ្ជាក់សកម្មភាព / Confirm</h3>
             <p id="confirmMessage" class="text-sm text-slate-600 mb-6">តើអ្នកពិតជាចង់លុបឯកសារនេះមែនទេ?</p>
             <div class="flex justify-end gap-2">
-                <button id="confirmCancelBtn" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">បោះបង់ (Cancel)</button>
-                <button id="confirmOkBtn" class="px-4 py-2 rounded-xl text-sm font-medium bg-red-600 hover:bg-red-700 text-white transition">យល់ព្រម (Confirm)</button>
+                <button id="confirmCancelBtn" class="px-4 py-2 rounded-md text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">បោះបង់ (Cancel)</button>
+                <button id="confirmOkBtn" class="px-4 py-2 rounded-md text-sm font-medium bg-red-600 hover:bg-red-700 text-white transition">យល់ព្រម (Confirm)</button>
             </div>
         </div>
     </div>
 
     <!-- Image Lightbox Modal -->
     <div id="imageModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4 no-print" onclick="closeImageModal()">
-        <div class="relative max-w-3xl max-h-[90vh] bg-white p-2 rounded-2xl shadow-2xl" onclick="event.stopPropagation()">
+        <div class="relative max-w-3xl max-h-[90vh] bg-white p-2 rounded-lg shadow-2xl" onclick="event.stopPropagation()">
             <button onclick="closeImageModal()" class="absolute -top-3 -right-3 w-8 h-8 bg-slate-900 text-white rounded-full flex items-center justify-center font-bold shadow-lg hover:bg-red-600 transition">✕</button>
-            <img id="imageModalSrc" src="" alt="Preview" class="max-w-full max-h-[82vh] rounded-xl object-contain">
+            <img id="imageModalSrc" src="" alt="Preview" class="max-w-full max-h-[82vh] rounded-md object-contain">
         </div>
     </div>
 
@@ -162,8 +162,8 @@
                 <div id="mobileLogoSlot" class="h-8 flex items-center logo-transparent"></div>
             </div>
             <div class="flex items-center gap-1.5">
-                <button onclick="switchCompany('KINTEK')" id="mobBtnKintek" class="px-2.5 py-1 rounded-lg text-xs font-bold transition border">KINTEK (ពន្ធ)</button>
-                <button onclick="switchCompany('IMPROTEK')" id="mobBtnImpro" class="px-2.5 py-1 rounded-lg text-xs font-bold transition border">IMPRO (អត់ពន្ធ)</button>
+                <button onclick="switchCompany('KINTEK')" id="mobBtnKintek" class="px-2.5 py-1 rounded text-xs font-bold transition border">KINTEK (ពន្ធ)</button>
+                <button onclick="switchCompany('IMPROTEK')" id="mobBtnImpro" class="px-2.5 py-1 rounded text-xs font-bold transition border">IMPRO (អត់ពន្ធ)</button>
             </div>
         </div>
     </header>
@@ -179,14 +179,14 @@
         <div class="px-4 pb-3 border-b border-slate-300/70">
             <div class="text-[11px] font-bold text-[#0f3a4a]/70 uppercase tracking-wider mb-2">ជ្រើសរើសក្រុមហ៊ុន / Company</div>
             <div class="grid grid-cols-1 gap-2">
-                <button onclick="switchCompany('KINTEK')" id="sideBtnKintek" class="w-full text-left p-2.5 rounded-xl border-2 transition flex items-center justify-between">
+                <button onclick="switchCompany('KINTEK')" id="sideBtnKintek" class="w-full text-left p-2.5 rounded-md border-2 transition flex items-center justify-between">
                     <div>
                         <div class="font-bold text-sm leading-tight text-[#005b6e]">KINTEK</div>
                         <div class="text-[11px] text-[#0f3a4a]/75">មានពន្ធ • VAT 10%</div>
                     </div>
                     <span class="w-2.5 h-2.5 rounded-full bg-[#005b6e]"></span>
                 </button>
-                <button onclick="switchCompany('IMPROTEK')" id="sideBtnImpro" class="w-full text-left p-2.5 rounded-xl border-2 transition flex items-center justify-between">
+                <button onclick="switchCompany('IMPROTEK')" id="sideBtnImpro" class="w-full text-left p-2.5 rounded-md border-2 transition flex items-center justify-between">
                     <div>
                         <div class="font-bold text-sm leading-tight text-[#004488]">IMPRO TEK</div>
                         <div class="text-[11px] text-[#0f3a4a]/75">អត់ពន្ធ • Non-Tax</div>
@@ -198,24 +198,24 @@
 
         <!-- Navigation Links -->
         <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
-            <button onclick="navigate('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition">
+            <button onclick="navigate('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-semibold transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                 <span>សង្ខេបរួម (Summary)</span>
             </button>
             <div class="pt-3 pb-1 px-3 text-[11px] font-bold text-[#0f3a4a]/60 uppercase tracking-wider">បង្កើតឯកសារ / Documents</div>
-            <button onclick="createNewDoc('quotation')" data-nav="quotation" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition">
+            <button onclick="createNewDoc('quotation')" data-nav="quotation" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-semibold transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                 <span>សម្រង់តម្លៃ (Quotation)</span>
             </button>
-            <button onclick="createNewDoc('invoice')" data-nav="invoice" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition">
+            <button onclick="createNewDoc('invoice')" data-nav="invoice" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-semibold transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
                 <span>វិក្កយបត្រអាករ (Invoice)</span>
             </button>
-            <button onclick="createNewDoc('receipt')" data-nav="receipt" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition">
+            <button onclick="createNewDoc('receipt')" data-nav="receipt" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-semibold transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                 <span>បង្កាន់ដៃទទួលប្រាក់ (Receipt)</span>
             </button>
-            <button onclick="createNewDoc('delivery')" data-nav="delivery" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition">
+            <button onclick="createNewDoc('delivery')" data-nav="delivery" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-semibold transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 17a2 2 0 100 4 2 2 0 000-4zm10 0a2 2 0 100 4 2 2 0 000-4zM3 5h12v10H3V5zm12 4h3l3 4v2h-6V9z"/></svg>
                 <span>ប័ណ្ណដឹកជញ្ជូន (Delivery)</span>
             </button>
@@ -242,24 +242,24 @@
                     <p class="text-sm text-slate-600">បែងចែកដាច់ដោយឡែករវាង <span class="font-bold text-[#005b6e]">KINTEK (មានពន្ធ)</span> និង <span class="font-bold text-[#004488]">IMPRO TEK (អត់ពន្ធ)</span></p>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                    <button onclick="exportBackupJSON()" class="px-3 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 shadow-sm transition flex items-center gap-1.5" title="Backup all data to JSON">
+                    <button onclick="exportBackupJSON()" class="px-3 py-2 rounded-md text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 shadow-sm transition flex items-center gap-1.5" title="Backup all data to JSON">
                         ⬇️ Backup JSON
                     </button>
-                    <label class="px-3 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 shadow-sm transition flex items-center gap-1.5 cursor-pointer" title="Restore data from JSON">
+                    <label class="px-3 py-2 rounded-md text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 shadow-sm transition flex items-center gap-1.5 cursor-pointer" title="Restore data from JSON">
                         ⬆️ Restore JSON
                         <input type="file" accept=".json,application/json" class="hidden" onchange="importBackupJSON(event)">
                     </label>
-                    <button onclick="createNewDoc('quotation')" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-white shadow-sm transition flex items-center gap-1.5" id="dashNewQuoteBtn">
+                    <button onclick="createNewDoc('quotation')" class="px-3.5 py-2 rounded-md text-sm font-semibold text-white shadow-sm transition flex items-center gap-1.5" id="dashNewQuoteBtn">
                         <span>+</span> សម្រង់តម្លៃ (Quote)
                     </button>
-                    <button onclick="createNewDoc('invoice')" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-[#004352] hover:bg-[#00323e] text-white shadow-sm transition flex items-center gap-1.5">
+                    <button onclick="createNewDoc('invoice')" class="px-3.5 py-2 rounded-md text-sm font-semibold bg-[#004352] hover:bg-[#00323e] text-white shadow-sm transition flex items-center gap-1.5">
                         <span>+</span> វិក្កយបត្រ (Invoice)
                     </button>
                 </div>
             </div>
 
             <!-- KINTEK SUMMARY SECTION (TAX) -->
-            <div class="bg-white rounded-2xl border-2 border-[#005b6e] shadow-lg overflow-hidden">
+            <div class="bg-white rounded-lg border-2 border-[#005b6e] shadow-lg overflow-hidden">
                 <div class="h-1.5 w-full flex">
                     <div class="flex-1 bg-[#dc2626]"></div>
                     <div class="flex-1 bg-[#eab308]"></div>
@@ -267,10 +267,10 @@
                 </div>
                 <div class="bg-[#004352] px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white">
                     <div class="flex items-center gap-3">
-                        <span class="px-2.5 py-1 rounded-lg bg-[#dc2626] text-white text-xs font-extrabold tracking-wide shadow-sm">មានពន្ធ • VAT 10%</span>
+                        <span class="px-2.5 py-1 rounded bg-[#dc2626] text-white text-xs font-extrabold tracking-wide shadow-sm">មានពន្ធ • VAT 10%</span>
                         <h2 class="text-base md:text-lg font-extrabold tracking-wide">KINTEK TECHNOLOGY CO., LTD</h2>
                     </div>
-                    <button onclick="exportCSV('KINTEK')" class="px-3 py-1.5 rounded-lg bg-white text-[#004352] hover:bg-[#d9edf2] text-xs font-bold shadow-sm transition self-start sm:self-auto">
+                    <button onclick="exportCSV('KINTEK')" class="px-3 py-1.5 rounded bg-white text-[#004352] hover:bg-[#d9edf2] text-xs font-bold shadow-sm transition self-start sm:self-auto">
                         Export CSV (KINTEK)
                     </button>
                 </div>
@@ -280,15 +280,15 @@
 
                 <!-- KINTEK Filters -->
                 <div class="px-4 py-3 bg-slate-100/90 border-b border-slate-200 flex flex-wrap gap-2 items-center">
-                    <input type="text" id="kintekSearch" oninput="renderDashboard()" placeholder="ស្វែងរក (លេខឯកសារ, អតិថិជន)..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#005b6e] w-full sm:w-64 bg-white">
-                    <select id="kintekTypeFilter" onchange="renderDashboard()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#005b6e]">
+                    <input type="text" id="kintekSearch" oninput="renderDashboard()" placeholder="ស្វែងរក (លេខឯកសារ, អតិថិជន)..." class="px-3 py-1.5 rounded border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#005b6e] w-full sm:w-64 bg-white">
+                    <select id="kintekTypeFilter" onchange="renderDashboard()" class="px-3 py-1.5 rounded border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#005b6e]">
                         <option value="all">គ្រប់ប្រភេទ (All Types)</option>
                         <option value="quotation">សម្រង់តម្លៃ (Quotation)</option>
                         <option value="invoice">វិក្កយបត្រអាករ (Tax Invoice)</option>
                         <option value="receipt">បង្កាន់ដៃ (Receipt)</option>
                         <option value="delivery">ប័ណ្ណដឹកជញ្ជូន (Delivery)</option>
                     </select>
-                    <select id="kintekStatusFilter" onchange="renderDashboard()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#005b6e]">
+                    <select id="kintekStatusFilter" onchange="renderDashboard()" class="px-3 py-1.5 rounded border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#005b6e]">
                         <option value="all">គ្រប់ស្ថានភាព (All Status)</option>
                         <option value="Draft">ព្រាង (Draft)</option>
                         <option value="Sent">បានផ្ញើ (Sent)</option>
@@ -320,7 +320,7 @@
             </div>
 
             <!-- IMPRO TEK SUMMARY SECTION (NON-TAX) -->
-            <div class="bg-white rounded-2xl border-2 border-[#004488] shadow-lg overflow-hidden">
+            <div class="bg-white rounded-lg border-2 border-[#004488] shadow-lg overflow-hidden">
                 <div class="h-1.5 w-full flex">
                     <div class="flex-1 bg-[#dc2626]"></div>
                     <div class="flex-1 bg-[#eab308]"></div>
@@ -328,10 +328,10 @@
                 </div>
                 <div class="bg-[#002f66] px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white">
                     <div class="flex items-center gap-3">
-                        <span class="px-2.5 py-1 rounded-lg bg-[#eab308] text-slate-950 text-xs font-extrabold tracking-wide shadow-sm">អត់ពន្ធ • NON-TAX</span>
+                        <span class="px-2.5 py-1 rounded bg-[#eab308] text-slate-950 text-xs font-extrabold tracking-wide shadow-sm">អត់ពន្ធ • NON-TAX</span>
                         <h2 class="text-base md:text-lg font-extrabold tracking-wide">IMPRO TEK (Electronics & Robotics)</h2>
                     </div>
-                    <button onclick="exportCSV('IMPROTEK')" class="px-3 py-1.5 rounded-lg bg-white text-[#002f66] hover:bg-[#d9e7f7] text-xs font-bold shadow-sm transition self-start sm:self-auto">
+                    <button onclick="exportCSV('IMPROTEK')" class="px-3 py-1.5 rounded bg-white text-[#002f66] hover:bg-[#d9e7f7] text-xs font-bold shadow-sm transition self-start sm:self-auto">
                         Export CSV (IMPRO TEK)
                     </button>
                 </div>
@@ -341,15 +341,15 @@
 
                 <!-- IMPRO TEK Filters -->
                 <div class="px-4 py-3 bg-slate-100/90 border-b border-slate-200 flex flex-wrap gap-2 items-center">
-                    <input type="text" id="improSearch" oninput="renderDashboard()" placeholder="ស្វែងរក (លេខឯកសារ, អតិថិជន)..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#004488] w-full sm:w-64 bg-white">
-                    <select id="improTypeFilter" onchange="renderDashboard()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#004488]">
+                    <input type="text" id="improSearch" oninput="renderDashboard()" placeholder="ស្វែងរក (លេខឯកសារ, អតិថិជន)..." class="px-3 py-1.5 rounded border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#004488] w-full sm:w-64 bg-white">
+                    <select id="improTypeFilter" onchange="renderDashboard()" class="px-3 py-1.5 rounded border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#004488]">
                         <option value="all">គ្រប់ប្រភេទ (All Types)</option>
                         <option value="quotation">សម្រង់តម្លៃ (Quotation)</option>
                         <option value="invoice">វិក្កយបត្រ (Invoice)</option>
                         <option value="receipt">បង្កាន់ដៃ (Receipt)</option>
                         <option value="delivery">ប័ណ្ណដឹកជញ្ជូន (Delivery)</option>
                     </select>
-                    <select id="improStatusFilter" onchange="renderDashboard()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#004488]">
+                    <select id="improStatusFilter" onchange="renderDashboard()" class="px-3 py-1.5 rounded border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#004488]">
                         <option value="all">គ្រប់ស្ថានភាព (All Status)</option>
                         <option value="Draft">ព្រាង (Draft)</option>
                         <option value="Sent">បានផ្ញើ (Sent)</option>
@@ -385,7 +385,7 @@
             <!-- Sticky Action Toolbar -->
             <div class="sticky top-0 lg:top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm no-print">
                 <div class="flex items-center gap-2">
-                    <button onclick="navigate('dashboard')" class="p-2 rounded-lg hover:bg-slate-100 text-slate-600 transition" title="Back to Dashboard">
+                    <button onclick="navigate('dashboard')" class="p-2 rounded hover:bg-slate-100 text-slate-600 transition" title="Back to Dashboard">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                     </button>
                     <div>
@@ -398,27 +398,27 @@
                 </div>
 
                 <!-- Mobile Edit/Preview Toggle -->
-                <div class="flex md:hidden bg-slate-100 p-0.5 rounded-lg">
-                    <button onclick="setMobileTab('edit')" id="tabEditBtn" class="px-3 py-1 rounded-md text-xs font-bold bg-white shadow text-slate-900">កែសម្រួល</button>
-                    <button onclick="setMobileTab('preview')" id="tabPreviewBtn" class="px-3 py-1 rounded-md text-xs font-bold text-slate-600">មើល A4</button>
+                <div class="flex md:hidden bg-slate-100 p-0.5 rounded">
+                    <button onclick="setMobileTab('edit')" id="tabEditBtn" class="px-3 py-1 rounded text-xs font-bold bg-white shadow text-slate-900">កែសម្រួល</button>
+                    <button onclick="setMobileTab('preview')" id="tabPreviewBtn" class="px-3 py-1 rounded text-xs font-bold text-slate-600">មើល A4</button>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
                     <!-- Convert dropdown -->
                     <div class="relative group">
-                        <button class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1 transition">
+                        <button class="px-3 py-1.5 rounded border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1 transition">
                             បំប្លែង (Convert) ▾
                         </button>
-                        <div class="hidden group-hover:flex flex-col absolute right-0 mt-1 w-48 bg-white rounded-xl shadow-xl border border-slate-200 py-1 z-50">
+                        <div class="hidden group-hover:flex flex-col absolute right-0 mt-1 w-48 bg-white rounded-md shadow-xl border border-slate-200 py-1 z-50">
                             <button onclick="convertCurrentDoc('invoice')" class="text-left px-3 py-2 text-xs font-medium hover:bg-slate-50 text-slate-700">→ ទៅជា វិក្កយបត្រ (Invoice)</button>
                             <button onclick="convertCurrentDoc('receipt')" class="text-left px-3 py-2 text-xs font-medium hover:bg-slate-50 text-slate-700">→ ទៅជា បង្កាន់ដៃ (Receipt)</button>
                             <button onclick="convertCurrentDoc('delivery')" class="text-left px-3 py-2 text-xs font-medium hover:bg-slate-50 text-slate-700">→ ទៅជា ប័ណ្ណដឹក (Delivery)</button>
                         </div>
                     </div>
-                    <button onclick="saveCurrentDoc()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1">
+                    <button onclick="saveCurrentDoc()" class="px-3.5 py-1.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1">
                         💾 រក្សាទុក (Save)
                     </button>
-                    <button onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition flex items-center gap-1">
+                    <button onclick="window.print()" class="px-3.5 py-1.5 rounded bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition flex items-center gap-1">
                         🖨️ Print / PDF
                     </button>
                 </div>
@@ -555,18 +555,21 @@
                 </div>`;
             }
             return `
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 120" style="width:${width}px; height:auto; background:transparent; display:block;">
-                <rect x="4" y="4" width="372" height="112" rx="4" fill="none" stroke="#0066b3" stroke-width="6"/>
-                <!-- 3 stacked squares forming I -->
-                <rect x="18" y="18" width="22" height="19" fill="#e11d48"/>
-                <rect x="18" y="41" width="22" height="19" fill="#f59e0b"/>
-                <rect x="18" y="64" width="22" height="19" fill="#16a34a"/>
-                <!-- MPROTEK text -->
-                <text x="48" y="76" font-family="Inter, sans-serif" font-size="60" font-weight="800" letter-spacing="-1" fill="#0066b3">MPROTEK</text>
-                <!-- Bottom solid blue bar -->
-                <rect x="4" y="86" width="372" height="30" fill="#0066b3"/>
-                <text x="190" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" font-weight="600" letter-spacing="1.5" fill="#ffffff">Electronics and Robotics</text>
-            </svg>`;
+            <div style="width:${width}px; max-width:100%; display:block; background:transparent;">
+                <img src="Logo_updateV6_2.png" alt="IMPROTEK Electronics and Robotics" style="width:100%; height:auto; display:block; object-fit:contain; background:transparent; mix-blend-mode:multiply;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 120" style="display:none; width:100%; height:auto; background:transparent;">
+                    <rect x="4" y="4" width="372" height="112" rx="4" fill="none" stroke="#0066b3" stroke-width="6"/>
+                    <!-- 3 stacked squares forming I -->
+                    <rect x="18" y="18" width="22" height="19" fill="#e11d48"/>
+                    <rect x="18" y="41" width="22" height="19" fill="#f59e0b"/>
+                    <rect x="18" y="64" width="22" height="19" fill="#16a34a"/>
+                    <!-- MPROTEK text -->
+                    <text x="48" y="76" font-family="Inter, sans-serif" font-size="60" font-weight="800" letter-spacing="-1" fill="#0066b3">MPROTEK</text>
+                    <!-- Bottom solid blue bar -->
+                    <rect x="4" y="86" width="372" height="30" fill="#0066b3"/>
+                    <text x="190" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" font-weight="600" letter-spacing="1.5" fill="#ffffff">Electronics and Robotics</text>
+                </svg>
+            </div>`;
         }
 
         // ==========================================
@@ -782,7 +785,7 @@
             const container = document.getElementById('toastContainer');
             const el = document.createElement('div');
             const bg = type === 'error' ? 'bg-red-600' : type === 'info' ? 'bg-slate-800' : 'bg-emerald-600';
-            el.className = `${bg} text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 transition transform duration-200`;
+            el.className = `${bg} text-white px-4 py-2.5 rounded-md shadow-lg text-sm font-medium flex items-center gap-2 transition transform duration-200`;
             el.innerHTML = `<span>${message}</span>`;
             container.appendChild(el);
             setTimeout(() => {
@@ -847,21 +850,21 @@
             const sk = document.getElementById('sideBtnKintek');
             const si = document.getElementById('sideBtnImpro');
             if (activeCompany === 'KINTEK') {
-                sk.className = 'w-full text-left p-2.5 rounded-xl border-2 border-[#005b6e] bg-white/80 shadow-sm transition flex items-center justify-between';
-                si.className = 'w-full text-left p-2.5 rounded-xl border-2 border-transparent bg-white/40 hover:bg-white/70 transition flex items-center justify-between';
+                sk.className = 'w-full text-left p-2.5 rounded-md border-2 border-[#005b6e] bg-white/80 shadow-sm transition flex items-center justify-between';
+                si.className = 'w-full text-left p-2.5 rounded-md border-2 border-transparent bg-white/40 hover:bg-white/70 transition flex items-center justify-between';
             } else {
-                si.className = 'w-full text-left p-2.5 rounded-xl border-2 border-[#004488] bg-white/80 shadow-sm transition flex items-center justify-between';
-                sk.className = 'w-full text-left p-2.5 rounded-xl border-2 border-transparent bg-white/40 hover:bg-white/70 transition flex items-center justify-between';
+                si.className = 'w-full text-left p-2.5 rounded-md border-2 border-[#004488] bg-white/80 shadow-sm transition flex items-center justify-between';
+                sk.className = 'w-full text-left p-2.5 rounded-md border-2 border-transparent bg-white/40 hover:bg-white/70 transition flex items-center justify-between';
             }
             // Mobile buttons
             const mk = document.getElementById('mobBtnKintek');
             const mi = document.getElementById('mobBtnImpro');
             if (activeCompany === 'KINTEK') {
-                mk.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition border border-[#005b6e] bg-[#005b6e] text-white';
-                mi.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition border border-slate-300 bg-white/80 text-[#0f3a4a]';
+                mk.className = 'px-2.5 py-1 rounded text-xs font-bold transition border border-[#005b6e] bg-[#005b6e] text-white';
+                mi.className = 'px-2.5 py-1 rounded text-xs font-bold transition border border-slate-300 bg-white/80 text-[#0f3a4a]';
             } else {
-                mi.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition border border-[#004488] bg-[#004488] text-white';
-                mk.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition border border-slate-300 bg-white/80 text-[#0f3a4a]';
+                mi.className = 'px-2.5 py-1 rounded text-xs font-bold transition border border-[#004488] bg-[#004488] text-white';
+                mk.className = 'px-2.5 py-1 rounded text-xs font-bold transition border border-slate-300 bg-white/80 text-[#0f3a4a]';
             }
             document.getElementById('mobileLogoSlot').innerHTML = getLogoSVG(activeCompany, 105);
             const sideLogo = document.getElementById('sidebarLogoSlot');
@@ -883,8 +886,8 @@
                 const isActive = (view === 'dashboard' && btn.dataset.nav === 'dashboard') ||
                                  (view === 'editor' && currentDoc && btn.dataset.nav === currentDoc.type);
                 btn.className = isActive
-                    ? `nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition ${activePillClass}`
-                    : 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-[#0f3a4a] hover:bg-white/60 transition';
+                    ? `nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-bold transition ${activePillClass}`
+                    : 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-semibold text-[#0f3a4a] hover:bg-white/60 transition';
             });
             if (view === 'dashboard') {
                 renderDashboard();
@@ -1058,30 +1061,30 @@
 
             const cardColor = isK ? 'text-[#004352]' : 'text-[#002f66]';
             let cardsHTML = `
-                <div class="p-3 rounded-xl bg-white border border-slate-300 shadow-sm">
+                <div class="p-3 rounded-md bg-white border border-slate-300 shadow-sm">
                     <div class="text-[11px] font-bold text-slate-500">សម្រង់តម្លៃ (Quotes)</div>
                     <div class="text-xl font-extrabold font-num ${cardColor} mt-0.5">${qCount}</div>
                 </div>
-                <div class="p-3 rounded-xl bg-white border border-slate-300 shadow-sm">
+                <div class="p-3 rounded-md bg-white border border-slate-300 shadow-sm">
                     <div class="text-[11px] font-bold text-slate-500">វិក្កយបត្រ (Invoices)</div>
                     <div class="text-xl font-extrabold font-num ${cardColor} mt-0.5">${invDocs.length}</div>
                 </div>
-                <div class="p-3 rounded-xl bg-white border border-slate-300 shadow-sm">
+                <div class="p-3 rounded-md bg-white border border-slate-300 shadow-sm">
                     <div class="text-[11px] font-bold text-slate-500">បង្កាន់ដៃ (Receipts)</div>
                     <div class="text-xl font-extrabold font-num ${cardColor} mt-0.5">${recCount}</div>
                 </div>
-                <div class="p-3 rounded-xl bg-white border border-slate-300 shadow-sm">
+                <div class="p-3 rounded-md bg-white border border-slate-300 shadow-sm">
                     <div class="text-[11px] font-bold text-slate-500">ដឹកជញ្ជូន (Deliveries)</div>
                     <div class="text-xl font-extrabold font-num ${cardColor} mt-0.5">${delCount}</div>
                 </div>
-                <div class="p-3 rounded-xl ${isK ? 'bg-[#005b6e] border-[#004352]' : 'bg-[#004488] border-[#002f66]'} border shadow-md text-white">
+                <div class="p-3 rounded-md ${isK ? 'bg-[#005b6e] border-[#004352]' : 'bg-[#004488] border-[#002f66]'} border shadow-md text-white">
                     <div class="text-[11px] font-semibold text-white/85">${isK ? 'ចំណូលសរុប (+VAT 10%)' : 'ចំណូលសរុប (អត់ពន្ធ)'}</div>
                     <div class="text-lg font-extrabold font-num mt-0.5">${fmtUSD(invTotalUSD)}</div>
                 </div>
             `;
             if (isK) {
                 cardsHTML += `
-                <div class="p-3 rounded-xl bg-[#004352] border border-[#00313d] shadow-md text-white">
+                <div class="p-3 rounded-md bg-[#004352] border border-[#00313d] shadow-md text-white">
                     <div class="text-[11px] font-semibold text-white/85">សរុបជារៀល (KHR)</div>
                     <div class="text-base font-extrabold font-num mt-1">${fmtKHR(invTotalKHR)}</div>
                 </div>`;
@@ -1188,20 +1191,20 @@
             const container = document.getElementById('formContainer');
             container.innerHTML = `
                 <!-- Document Info Card -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                <div class="bg-white rounded-lg border border-slate-200 p-4 shadow-sm space-y-3">
                     <h3 class="text-sm font-bold text-slate-800 border-b border-slate-100 pb-2">ព័ត៌មានឯកសារ / Document Info</h3>
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">លេខឯកសារ (No.)</label>
-                            <input type="text" value="${currentDoc.docNo || ''}" oninput="updateField('docNo', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm font-num font-semibold">
+                            <input type="text" value="${currentDoc.docNo || ''}" oninput="updateField('docNo', this.value)" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-sm font-num font-semibold">
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">កាលបរិច្ឆេទ (Date)</label>
-                            <input type="date" value="${currentDoc.date || ''}" oninput="updateField('date', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm font-num">
+                            <input type="date" value="${currentDoc.date || ''}" oninput="updateField('date', this.value)" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-sm font-num">
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">ស្ថានភាព (Status)</label>
-                            <select onchange="updateField('status', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm bg-white">
+                            <select onchange="updateField('status', this.value)" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-sm bg-white">
                                 <option value="Draft" ${currentDoc.status === 'Draft' ? 'selected' : ''}>ព្រាង (Draft)</option>
                                 <option value="Sent" ${currentDoc.status === 'Sent' ? 'selected' : ''}>បានផ្ញើ (Sent)</option>
                                 <option value="Paid" ${currentDoc.status === 'Paid' ? 'selected' : ''}>បានបង់ (Paid)</option>
@@ -1211,74 +1214,74 @@
                         ${currentDoc.type === 'quotation' ? `
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">ផុតកំណត់ (Expired)</label>
-                            <input type="date" value="${currentDoc.expiredDate || ''}" oninput="updateField('expiredDate', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm font-num">
+                            <input type="date" value="${currentDoc.expiredDate || ''}" oninput="updateField('expiredDate', this.value)" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-sm font-num">
                         </div>` : ''}
                         ${(currentDoc.type === 'receipt' || currentDoc.type === 'delivery') ? `
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">លេខយោង (Ref No.)</label>
-                            <input type="text" value="${currentDoc.refNo || ''}" oninput="updateField('refNo', this.value)" placeholder="INV / Quote No." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm font-num">
+                            <input type="text" value="${currentDoc.refNo || ''}" oninput="updateField('refNo', this.value)" placeholder="INV / Quote No." class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-sm font-num">
                         </div>` : ''}
                         ${isK ? `
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">អត្រាប្តូរប្រាក់ (KHR/USD)</label>
-                            <input type="number" value="${currentDoc.exchangeRate || 4046}" oninput="updateField('exchangeRate', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm font-num">
+                            <input type="number" value="${currentDoc.exchangeRate || 4046}" oninput="updateField('exchangeRate', this.value)" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-sm font-num">
                         </div>` : ''}
                     </div>
                 </div>
 
                 <!-- Customer Info Card -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                <div class="bg-white rounded-lg border border-slate-200 p-4 shadow-sm space-y-3">
                     <h3 class="text-sm font-bold text-slate-800 border-b border-slate-100 pb-2">ព័ត៌មានអតិថិជន / Customer Info</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">ឈ្មោះអតិថិជន (To / Name)</label>
-                            <input type="text" value="${currentDoc.customerName || ''}" oninput="updateField('customerName', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm">
+                            <input type="text" value="${currentDoc.customerName || ''}" oninput="updateField('customerName', this.value)" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-sm">
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">ឈ្មោះក្រុមហ៊ុន (Company)</label>
-                            <input type="text" value="${currentDoc.customerCompany || ''}" oninput="updateField('customerCompany', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm">
+                            <input type="text" value="${currentDoc.customerCompany || ''}" oninput="updateField('customerCompany', this.value)" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-sm">
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">ទូរស័ព្ទ (Tel)</label>
-                            <input type="text" value="${currentDoc.customerTel || ''}" oninput="updateField('customerTel', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm font-num">
+                            <input type="text" value="${currentDoc.customerTel || ''}" oninput="updateField('customerTel', this.value)" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-sm font-num">
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">អ៊ីម៉ែល (E-mail)</label>
-                            <input type="email" value="${currentDoc.customerEmail || ''}" oninput="updateField('customerEmail', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm">
+                            <input type="email" value="${currentDoc.customerEmail || ''}" oninput="updateField('customerEmail', this.value)" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-sm">
                         </div>
                         ${isK ? `
                         <div class="sm:col-span-2">
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">លេខអត្តសញ្ញាណកម្មសារពើពន្ធ (Customer VATTIN)</label>
-                            <input type="text" value="${currentDoc.customerVattin || ''}" oninput="updateField('customerVattin', this.value)" placeholder="L001-..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm font-num">
+                            <input type="text" value="${currentDoc.customerVattin || ''}" oninput="updateField('customerVattin', this.value)" placeholder="L001-..." class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-sm font-num">
                         </div>` : ''}
                         <div class="sm:col-span-2">
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">អាសយដ្ឋាន (Address)</label>
-                            <textarea rows="2" oninput="updateField('customerAddress', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm">${currentDoc.customerAddress || ''}</textarea>
+                            <textarea rows="2" oninput="updateField('customerAddress', this.value)" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-sm">${currentDoc.customerAddress || ''}</textarea>
                         </div>
                     </div>
                 </div>
 
                 <!-- Dynamic Items Card -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                <div class="bg-white rounded-lg border border-slate-200 p-4 shadow-sm space-y-3">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-2">
                         <h3 class="text-sm font-bold text-slate-800">បញ្ជីមុខទំនិញ / Items</h3>
-                        <button onclick="addItemRow()" class="px-3 py-1 rounded-lg text-xs font-bold text-white transition" style="background-color:${comp.color}">+ បន្ថែមទំនិញ (Add Row)</button>
+                        <button onclick="addItemRow()" class="px-3 py-1 rounded text-xs font-bold text-white transition" style="background-color:${comp.color}">+ បន្ថែមទំនិញ (Add Row)</button>
                     </div>
                     <div id="itemsEditorList" class="space-y-3"></div>
                 </div>
 
                 <!-- Extra Fields (Payment / Delivery / Discount / Remark) -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                <div class="bg-white rounded-lg border border-slate-200 p-4 shadow-sm space-y-3">
                     <h3 class="text-sm font-bold text-slate-800 border-b border-slate-100 pb-2">ការគណនា និងកំណត់សម្គាល់ / Totals & Remarks</h3>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">បញ្ចុះតម្លៃ (Discount $)</label>
-                            <input type="number" step="0.01" value="${currentDoc.discount || 0}" oninput="updateField('discount', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm font-num">
+                            <input type="number" step="0.01" value="${currentDoc.discount || 0}" oninput="updateField('discount', this.value)" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-sm font-num">
                         </div>
                         ${currentDoc.type === 'receipt' ? `
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">វិធីបង់ប្រាក់ (Method)</label>
-                            <select onchange="updateField('paymentMethod', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm bg-white">
+                            <select onchange="updateField('paymentMethod', this.value)" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-sm bg-white">
                                 <option value="Cash" ${currentDoc.paymentMethod === 'Cash' ? 'selected' : ''}>Cash (សាច់ប្រាក់)</option>
                                 <option value="ACLEDA Bank Transfer" ${currentDoc.paymentMethod === 'ACLEDA Bank Transfer' ? 'selected' : ''}>ACLEDA Bank Transfer</option>
                                 <option value="KHQR" ${currentDoc.paymentMethod === 'KHQR' ? 'selected' : ''}>KHQR</option>
@@ -1287,12 +1290,12 @@
                         </div>
                         <div class="col-span-2">
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">ទឹកប្រាក់បានទទួល (Amount Paid $)</label>
-                            <input type="number" step="0.01" value="${currentDoc.amountPaid || 0}" oninput="updateField('amountPaid', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm font-num font-bold">
+                            <input type="number" step="0.01" value="${currentDoc.amountPaid || 0}" oninput="updateField('amountPaid', this.value)" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-sm font-num font-bold">
                         </div>` : ''}
                         ${currentDoc.type === 'delivery' ? `
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">អ្នកដឹកជញ្ជូន (Delivered By)</label>
-                            <input type="text" value="${currentDoc.deliveredBy || ''}" oninput="updateField('deliveredBy', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm">
+                            <input type="text" value="${currentDoc.deliveredBy || ''}" oninput="updateField('deliveredBy', this.value)" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-sm">
                         </div>
                         <div class="col-span-2 flex items-center gap-2">
                             <input type="checkbox" id="chkShowPrice" ${currentDoc.showPricesOnDelivery ? 'checked' : ''} onchange="updateField('showPricesOnDelivery', this.checked)" class="rounded">
@@ -1300,15 +1303,15 @@
                         </div>` : ''}
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">ចេញដោយ (Issued By)</label>
-                            <input type="text" value="${currentDoc.issuedBy || ''}" oninput="updateField('issuedBy', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm">
+                            <input type="text" value="${currentDoc.issuedBy || ''}" oninput="updateField('issuedBy', this.value)" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-sm">
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">ទូរស័ព្ទអ្នកចេញ (Phone)</label>
-                            <input type="text" value="${currentDoc.issuedPhone || ''}" oninput="updateField('issuedPhone', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm font-num">
+                            <input type="text" value="${currentDoc.issuedPhone || ''}" oninput="updateField('issuedPhone', this.value)" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-sm font-num">
                         </div>
                         <div class="col-span-2">
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">កំណត់សម្គាល់ (Remark / Terms)</label>
-                            <textarea rows="3" oninput="updateField('remark', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm">${currentDoc.remark || ''}</textarea>
+                            <textarea rows="3" oninput="updateField('remark', this.value)" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-sm">${currentDoc.remark || ''}</textarea>
                         </div>
                     </div>
                 </div>
@@ -1320,7 +1323,7 @@
             const list = document.getElementById('itemsEditorList');
             if (!list || !currentDoc) return;
             list.innerHTML = currentDoc.items.map((it, idx) => `
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2 relative">
+                <div class="p-3 rounded-md bg-slate-50 border border-slate-200 space-y-2 relative">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-slate-500">មុខទំនិញទី #${idx + 1}</span>
                         <button onclick="removeItemRow(${idx})" class="text-xs font-bold text-red-500 hover:text-red-700">លុប (Remove)</button>
@@ -1329,11 +1332,11 @@
                         <!-- Image Upload Button -->
                         <div class="shrink-0">
                             ${it.image ? `
-                            <div class="relative w-16 h-16 rounded-lg overflow-hidden border border-slate-300 bg-white group">
+                            <div class="relative w-16 h-16 rounded overflow-hidden border border-slate-300 bg-white group">
                                 <img src="${it.image}" class="w-full h-full object-cover cursor-pointer" onclick="openImageModal('${it.image}')">
                                 <button onclick="removeItemImage(${idx})" class="absolute top-0 right-0 bg-red-600 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-bl">✕</button>
                             </div>` : `
-                            <label class="w-16 h-16 rounded-lg border-2 border-dashed border-slate-300 bg-white hover:border-slate-400 flex flex-col items-center justify-center cursor-pointer text-center p-1 transition">
+                            <label class="w-16 h-16 rounded border-2 border-dashed border-slate-300 bg-white hover:border-slate-400 flex flex-col items-center justify-center cursor-pointer text-center p-1 transition">
                                 <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
                                 <span class="text-[9px] font-bold text-slate-500 leading-tight">Add រូប</span>
                                 <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, ${idx})">
@@ -1341,30 +1344,30 @@
                         </div>
                         <div class="flex-1 grid grid-cols-2 sm:grid-cols-4 gap-2">
                             <div class="col-span-2 sm:col-span-4">
-                                <input type="text" value="${it.name || ''}" oninput="updateItem(${idx}, 'name', this.value)" placeholder="ឈ្មោះ / បរិយាយមុខទំនិញ (Description)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white font-medium">
+                                <input type="text" value="${it.name || ''}" oninput="updateItem(${idx}, 'name', this.value)" placeholder="ឈ្មោះ / បរិយាយមុខទំនិញ (Description)" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs bg-white font-medium">
                             </div>
                             ${currentDoc.type === 'invoice' ? `
                             <div>
-                                <input type="text" value="${it.poNo || ''}" oninput="updateItem(${idx}, 'poNo', this.value)" placeholder="P/O No." class="w-full px-2 py-1 rounded-lg border border-slate-200 text-xs bg-white font-num">
+                                <input type="text" value="${it.poNo || ''}" oninput="updateItem(${idx}, 'poNo', this.value)" placeholder="P/O No." class="w-full px-2 py-1 rounded border border-slate-200 text-xs bg-white font-num">
                             </div>` : ''}
                             <div>
-                                <input type="text" value="${it.itemCode || ''}" oninput="updateItem(${idx}, 'itemCode', this.value)" placeholder="Item Code" class="w-full px-2 py-1 rounded-lg border border-slate-200 text-xs bg-white font-num">
+                                <input type="text" value="${it.itemCode || ''}" oninput="updateItem(${idx}, 'itemCode', this.value)" placeholder="Item Code" class="w-full px-2 py-1 rounded border border-slate-200 text-xs bg-white font-num">
                             </div>
                             <div>
-                                <input type="text" value="${currentDoc.company === 'KINTEK' ? (it.spec || '') : (it.maker || '')}" oninput="updateItem(${idx}, '${currentDoc.company === 'KINTEK' ? 'spec' : 'maker'}', this.value)" placeholder="${currentDoc.company === 'KINTEK' ? 'Spec' : 'Maker'}" class="w-full px-2 py-1 rounded-lg border border-slate-200 text-xs bg-white">
+                                <input type="text" value="${currentDoc.company === 'KINTEK' ? (it.spec || '') : (it.maker || '')}" oninput="updateItem(${idx}, '${currentDoc.company === 'KINTEK' ? 'spec' : 'maker'}', this.value)" placeholder="${currentDoc.company === 'KINTEK' ? 'Spec' : 'Maker'}" class="w-full px-2 py-1 rounded border border-slate-200 text-xs bg-white">
                             </div>
                             <div>
-                                <input type="text" value="${it.uom || ''}" oninput="updateItem(${idx}, 'uom', this.value)" placeholder="UOM (pcs/set)" class="w-full px-2 py-1 rounded-lg border border-slate-200 text-xs bg-white">
+                                <input type="text" value="${it.uom || ''}" oninput="updateItem(${idx}, 'uom', this.value)" placeholder="UOM (pcs/set)" class="w-full px-2 py-1 rounded border border-slate-200 text-xs bg-white">
                             </div>
                             <div>
-                                <input type="number" step="any" value="${it.qty}" oninput="updateItem(${idx}, 'qty', this.value)" placeholder="QTY" class="w-full px-2 py-1 rounded-lg border border-slate-200 text-xs bg-white font-num">
+                                <input type="number" step="any" value="${it.qty}" oninput="updateItem(${idx}, 'qty', this.value)" placeholder="QTY" class="w-full px-2 py-1 rounded border border-slate-200 text-xs bg-white font-num">
                             </div>
                             <div>
-                                <input type="number" step="0.01" value="${it.unitPrice}" oninput="updateItem(${idx}, 'unitPrice', this.value)" placeholder="Unit Price $" class="w-full px-2 py-1 rounded-lg border border-slate-200 text-xs bg-white font-num">
+                                <input type="number" step="0.01" value="${it.unitPrice}" oninput="updateItem(${idx}, 'unitPrice', this.value)" placeholder="Unit Price $" class="w-full px-2 py-1 rounded border border-slate-200 text-xs bg-white font-num">
                             </div>
                             ${currentDoc.type === 'quotation' ? `
                             <div>
-                                <input type="text" value="${it.leadTime || ''}" oninput="updateItem(${idx}, 'leadTime', this.value)" placeholder="Lead Time" class="w-full px-2 py-1 rounded-lg border border-slate-200 text-xs bg-white">
+                                <input type="text" value="${it.leadTime || ''}" oninput="updateItem(${idx}, 'leadTime', this.value)" placeholder="Lead Time" class="w-full px-2 py-1 rounded border border-slate-200 text-xs bg-white">
                             </div>` : ''}
                         </div>
                     </div>
@@ -1720,7 +1723,15 @@
         import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const firebaseConfig = {
+                apiKey: "AIzaSyCGFd6rajEA7Pj-IiKcMGpYhpfMVL7aIWQ",
+                authDomain: "kinteksalesystem.firebaseapp.com",
+                projectId: "kinteksalesystem",
+                storageBucket: "kinteksalesystem.firebasestorage.app",
+                messagingSenderId: "314633082888",
+                appId: "1:314633082888:web:daaa0a1d28e47f13f459bd",
+                measurementId: "G-RWW4RG9MGN"
+                };
 
         let db = null;
         let auth = null;
