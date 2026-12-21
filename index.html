@@ -80,6 +80,10 @@
             border-radius: 4px;
             box-sizing: border-box;
         }
+        .page-break {
+            page-break-before: always;
+            break-before: page;
+        }
 
         /* Print Media Styles */
         @media print {
@@ -988,6 +992,12 @@
                 remark: type === 'quotation'
                     ? (activeCompany === 'KINTEK' ? 'Warranty: 6 months after delivery.\nDelivery: 15 days.' : '- Free delivery around Phnom Penh\n- Payment by cash or cheque upon delivery')
                     : '',
+                gallery: [
+                    { title: '', desc: '', image: '' },
+                    { title: '', desc: '', image: '' },
+                    { title: '', desc: '', image: '' },
+                    { title: '', desc: '', image: '' }
+                ],
                 items: [
                     { poNo: '', itemCode: '', name: '', spec: '', maker: '', uom: 'pcs', qty: 1, unitPrice: 0, leadTime: '', image: '', qtyDelivered: 1 }
                 ]
@@ -1299,6 +1309,15 @@
                     <div id="itemsEditorList" class="space-y-3"></div>
                 </div>
 
+                ${currentDoc.type === 'quotation' ? `
+                <div class="bg-white rounded-lg border border-slate-200 p-4 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                        <h3 class="text-sm font-bold text-slate-800">ទំព័រទី ២៖ រូបភាពផលិតផលធំៗ (៤ រូប) / Product Gallery</h3>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">Page 2</span>
+                    </div>
+                    <div id="galleryEditorList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>` : ''}
+
                 <div class="bg-white rounded-lg border border-slate-200 p-4 shadow-sm space-y-3">
                     <h3 class="text-sm font-bold text-slate-800 border-b border-slate-100 pb-2">ការគណនា និងកំណត់សម្គាល់ / Totals & Remarks</h3>
                     <div class="grid grid-cols-2 gap-3">
@@ -1345,6 +1364,98 @@
                 </div>
             `;
             renderItemEditorRows();
+            if (currentDoc.type === 'quotation') {
+                renderGalleryEditor();
+            }
+        }
+
+        function ensureGallery() {
+            if (!currentDoc.gallery || !Array.isArray(currentDoc.gallery)) {
+                currentDoc.gallery = [
+                    { title: '', desc: '', image: '' },
+                    { title: '', desc: '', image: '' },
+                    { title: '', desc: '', image: '' },
+                    { title: '', desc: '', image: '' }
+                ];
+            }
+            while (currentDoc.gallery.length < 4) {
+                currentDoc.gallery.push({ title: '', desc: '', image: '' });
+            }
+        }
+
+        function renderGalleryEditor() {
+            const list = document.getElementById('galleryEditorList');
+            if (!list || !currentDoc) return;
+            ensureGallery();
+            list.innerHTML = currentDoc.gallery.slice(0, 4).map((g, idx) => `
+                <div class="p-2.5 rounded-md bg-slate-50 border border-slate-200 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-700">រូបភាពទី #${idx + 1}</span>
+                        ${g.image ? `<button onclick="removeGalleryImage(${idx})" class="text-[11px] font-bold text-red-500 hover:text-red-700">លុបរូប</button>` : ''}
+                    </div>
+                    ${g.image ? `
+                        <div class="relative h-28 rounded overflow-hidden border border-slate-300 bg-white">
+                            <img src="${g.image}" class="w-full h-full object-contain cursor-pointer" onclick="openImageModal('${g.image}')">
+                        </div>
+                    ` : `
+                        <label class="h-28 rounded border-2 border-dashed border-slate-300 bg-white hover:border-slate-400 flex flex-col items-center justify-center cursor-pointer text-center p-2 transition">
+                            <svg class="w-6 h-6 text-slate-400 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                            <span class="text-[10px] font-bold text-slate-500">ចុច Add រូបភាពធំ</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleGalleryImageUpload(event, ${idx})">
+                        </label>
+                    `}
+                    <input type="text" value="${g.title || ''}" oninput="updateGalleryField(${idx}, 'title', this.value)" placeholder="ចំណងជើង / ឈ្មោះផលិតផល" class="w-full px-2 py-1 rounded border border-slate-200 text-xs bg-white font-semibold">
+                    <textarea rows="2" oninput="updateGalleryField(${idx}, 'desc', this.value)" placeholder="រៀបរាប់ព័ត៌មានលម្អិត (Spec, Size, Feature...)" class="w-full px-2 py-1 rounded border border-slate-200 text-xs bg-white">${g.desc || ''}</textarea>
+                </div>
+            `).join('');
+        }
+
+        function updateGalleryField(idx, field, value) {
+            ensureGallery();
+            currentDoc.gallery[idx][field] = value;
+            renderPreview();
+        }
+
+        function handleGalleryImageUpload(event, idx) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const maxDim = 900;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w >= h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    ensureGallery();
+                    currentDoc.gallery[idx].image = canvas.toDataURL('image/jpeg', 0.78);
+                    renderGalleryEditor();
+                    renderPreview();
+                    showToast(`បានបញ្ចូលរូបភាពធំទី #${idx + 1} ជោគជ័យ!`, 'success');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeGalleryImage(idx) {
+            ensureGallery();
+            currentDoc.gallery[idx].image = '';
+            renderGalleryEditor();
+            renderPreview();
         }
 
         function renderItemEditorRows() {
@@ -1352,8 +1463,11 @@
             if (!list || !currentDoc) return;
             list.innerHTML = currentDoc.items.map((it, idx) => `
                 <div class="p-3 rounded-md bg-slate-50 border border-slate-200 space-y-2 relative">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-500">មុខទំនិញទី #${idx + 1}</span>
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xs font-bold text-slate-600">មុខទំនិញទី (No.)</span>
+                            <input type="text" value="${it.itemNo !== undefined ? it.itemNo : (idx + 1)}" oninput="updateItem(${idx}, 'itemNo', this.value)" placeholder="Blank" class="w-16 px-2 py-0.5 rounded border border-slate-300 bg-white text-xs font-bold font-num text-center text-[#005b6e] focus:outline-none focus:ring-2 focus:ring-[#005b6e]">
+                        </div>
                         <button onclick="removeItemRow(${idx})" class="text-xs font-bold text-red-500 hover:text-red-700">លុប (Remove)</button>
                     </div>
                     <div class="flex items-start gap-3">
@@ -1415,7 +1529,8 @@
         }
 
         function addItemRow() {
-            currentDoc.items.push({ poNo: '', itemCode: '', name: '', spec: '', maker: '', uom: 'pcs', qty: 1, unitPrice: 0, leadTime: '', image: '', qtyDelivered: 1 });
+            const nextNo = String(currentDoc.items.length + 1);
+            currentDoc.items.push({ itemNo: nextNo, poNo: '', itemCode: '', name: '', spec: '', maker: '', uom: 'pcs', qty: 1, unitPrice: 0, leadTime: '', image: '', qtyDelivered: 1 });
             renderItemEditorRows();
             renderPreview();
         }
@@ -1554,7 +1669,7 @@
                         <tbody>
                             ${currentDoc.items.map((it, i) => `
                             <tr>
-                                <td class="border border-slate-300 py-1.5 px-2 text-center font-num">${i + 1}</td>
+                                <td class="border border-slate-300 py-1.5 px-2 text-center font-num">${it.itemNo !== undefined ? it.itemNo : (i + 1)}</td>
                                 ${hasAnyImage ? `<td class="border border-slate-300 py-1 px-1 text-center">${it.image ? `<img src="${it.image}" class="w-12 h-12 object-cover mx-auto rounded border border-slate-200">` : ''}</td>` : ''}
                                 <td class="border border-slate-300 py-1.5 px-2 font-medium">${it.name || ''}</td>
                                 <td class="border border-slate-300 py-1.5 px-2 text-center">${isK ? (it.spec || '') : (it.maker || '')}</td>
@@ -1585,7 +1700,7 @@
                         <tbody>
                             ${currentDoc.items.map((it, i) => `
                             <tr>
-                                <td class="border border-slate-300 py-2 px-2 text-center font-num">${i + 1}</td>
+                                <td class="border border-slate-300 py-2 px-2 text-center font-num">${it.itemNo !== undefined ? it.itemNo : (i + 1)}</td>
                                 <td class="border border-slate-300 py-2 px-2 text-center font-num">${it.poNo || ''}</td>
                                 <td class="border border-slate-300 py-2 px-2 text-center font-num">${it.itemCode || ''}</td>
                                 <td class="border border-slate-300 py-2 px-2 font-medium">${it.name || ''}</td>
@@ -1616,7 +1731,7 @@
                         <tbody>
                             ${currentDoc.items.map((it, i) => `
                             <tr>
-                                <td class="border border-slate-300 py-2 px-2 text-center font-num">${i + 1}</td>
+                                <td class="border border-slate-300 py-2 px-2 text-center font-num">${it.itemNo !== undefined ? it.itemNo : (i + 1)}</td>
                                 <td class="border border-slate-300 py-2 px-2 text-center font-num">${it.itemCode || ''}</td>
                                 <td class="border border-slate-300 py-2 px-2 font-medium">${it.name || ''}</td>
                                 <td class="border border-slate-300 py-2 px-2 text-center">${it.uom || ''}</td>
@@ -1721,6 +1836,43 @@
             `;
 
             el.innerHTML = headerHTML + metaHTML + tableHTML + totalsHTML + signHTML;
+
+            if (currentDoc.type === 'quotation' && Array.isArray(currentDoc.gallery)) {
+                const hasGalleryContent = currentDoc.gallery.some(g => g && (g.image || (g.title || '').trim() || (g.desc || '').trim()));
+                if (hasGalleryContent) {
+                    const galleryHTML = `
+                    <div class="page-break mt-8 pt-6 border-t-2 border-dashed border-slate-300 print:border-t-0 print:mt-0 print:pt-0">
+                        <div class="flex items-center justify-between pb-3 mb-4 border-b-2" style="border-color:${comp.color}">
+                            <div>
+                                ${getLogoSVG(currentDoc.company, isK ? 130 : 140)}
+                            </div>
+                            <div class="text-right">
+                                <div class="text-base font-extrabold" style="color:${comp.color}">រូបភាពផលិតផលលម្អិត / Product Gallery</div>
+                                <div class="text-[11px] font-num font-semibold text-slate-500">Ref Quote No.: ${currentDoc.docNo}</div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            ${currentDoc.gallery.slice(0, 4).map((g, i) => `
+                            <div class="border border-slate-300 rounded-md overflow-hidden bg-white flex flex-col">
+                                <div class="px-2.5 py-1.5 text-white text-xs font-bold flex items-center justify-between" style="background-color:${comp.color}">
+                                    <span>${g.title || `ផលិតផល #${i + 1}`}</span>
+                                    <span class="font-num opacity-80">#${i + 1}</span>
+                                </div>
+                                <div class="h-56 bg-slate-50 flex items-center justify-center p-2 border-b border-slate-200">
+                                    ${g.image
+                                        ? `<img src="${g.image}" class="max-w-full max-h-full object-contain rounded">`
+                                        : `<span class="text-xs text-slate-400">មិនមានរូបភាព (No Image)</span>`
+                                    }
+                                </div>
+                                <div class="p-2.5 text-[11px] text-slate-700 whitespace-pre-line leading-relaxed min-h-[64px]">
+                                    ${g.desc || '-'}
+                                </div>
+                            </div>`).join('')}
+                        </div>
+                    </div>`;
+                    el.innerHTML += galleryHTML;
+                }
+            }
         }
 
         // ==========================================
