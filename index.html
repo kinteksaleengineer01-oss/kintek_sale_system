@@ -1467,6 +1467,11 @@
                         <div class="flex items-center gap-1.5">
                             <span class="text-xs font-bold text-slate-600">មុខទំនិញទី (No.)</span>
                             <input type="text" value="${it.itemNo !== undefined ? it.itemNo : (idx + 1)}" oninput="updateItem(${idx}, 'itemNo', this.value)" placeholder="Blank" class="w-16 px-2 py-0.5 rounded border border-slate-300 bg-white text-xs font-bold font-num text-center text-[#005b6e] focus:outline-none focus:ring-2 focus:ring-[#005b6e]">
+                            <label class="flex items-center gap-1 ml-2 text-[11px] font-semibold text-slate-600 cursor-pointer" title="ចាក់ពណ៌ជួរដេកមេ (Highlight Row Color)">
+                                <input type="color" value="${it.rowColor || '#ffffff'}" oninput="updateItem(${idx}, 'rowColor', this.value)" class="w-5 h-5 p-0 border border-slate-300 rounded cursor-pointer bg-white">
+                                <span>ពណ៌</span>
+                            </label>
+                            ${it.rowColor && it.rowColor !== '#ffffff' ? `<button onclick="updateItem(${idx}, 'rowColor', ''); renderItemEditorRows();" class="text-[10px] font-bold text-slate-500 hover:text-red-600 px-1 rounded border border-slate-200 bg-white" title="លុបពណ៌">✕</button>` : ''}
                         </div>
                         <button onclick="removeItemRow(${idx})" class="text-xs font-bold text-red-500 hover:text-red-700">លុប (Remove)</button>
                     </div>
@@ -1530,7 +1535,7 @@
 
         function addItemRow() {
             const nextNo = String(currentDoc.items.length + 1);
-            currentDoc.items.push({ itemNo: nextNo, poNo: '', itemCode: '', name: '', spec: '', maker: '', uom: 'pcs', qty: 1, unitPrice: 0, leadTime: '', image: '', qtyDelivered: 1 });
+            currentDoc.items.push({ itemNo: nextNo, rowColor: '', poNo: '', itemCode: '', name: '', spec: '', maker: '', uom: 'pcs', qty: 1, unitPrice: 0, leadTime: '', image: '', qtyDelivered: 1 });
             renderItemEditorRows();
             renderPreview();
         }
@@ -1668,7 +1673,7 @@
                         </thead>
                         <tbody>
                             ${currentDoc.items.map((it, i) => `
-                            <tr>
+                            <tr style="${it.rowColor && it.rowColor !== '#ffffff' ? `background-color:${it.rowColor};` : ''}">
                                 <td class="border border-slate-300 py-1.5 px-2 text-center font-num">${it.itemNo !== undefined ? it.itemNo : (i + 1)}</td>
                                 ${hasAnyImage ? `<td class="border border-slate-300 py-1 px-1 text-center">${it.image ? `<img src="${it.image}" class="w-12 h-12 object-cover mx-auto rounded border border-slate-200">` : ''}</td>` : ''}
                                 <td class="border border-slate-300 py-1.5 px-2 font-medium">${it.name || ''}</td>
@@ -1699,7 +1704,7 @@
                         </thead>
                         <tbody>
                             ${currentDoc.items.map((it, i) => `
-                            <tr>
+                            <tr style="${it.rowColor && it.rowColor !== '#ffffff' ? `background-color:${it.rowColor};` : ''}">
                                 <td class="border border-slate-300 py-2 px-2 text-center font-num">${it.itemNo !== undefined ? it.itemNo : (i + 1)}</td>
                                 <td class="border border-slate-300 py-2 px-2 text-center font-num">${it.poNo || ''}</td>
                                 <td class="border border-slate-300 py-2 px-2 text-center font-num">${it.itemCode || ''}</td>
@@ -1730,7 +1735,7 @@
                         </thead>
                         <tbody>
                             ${currentDoc.items.map((it, i) => `
-                            <tr>
+                            <tr style="${it.rowColor && it.rowColor !== '#ffffff' ? `background-color:${it.rowColor};` : ''}">
                                 <td class="border border-slate-300 py-2 px-2 text-center font-num">${it.itemNo !== undefined ? it.itemNo : (i + 1)}</td>
                                 <td class="border border-slate-300 py-2 px-2 text-center font-num">${it.itemCode || ''}</td>
                                 <td class="border border-slate-300 py-2 px-2 font-medium">${it.name || ''}</td>
