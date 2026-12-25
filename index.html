@@ -446,9 +446,9 @@
                 </div>
 
                 <!-- Mobile Edit/Preview Toggle -->
-                <div class="flex md:hidden bg-slate-100 p-0.5 rounded">
-                    <button onclick="setMobileTab('edit')" id="tabEditBtn" class="px-3 py-1 rounded text-xs font-bold bg-white shadow text-slate-900">កែសម្រួល</button>
-                    <button onclick="setMobileTab('preview')" id="tabPreviewBtn" class="px-3 py-1 rounded text-xs font-bold text-slate-600">មើល A4</button>
+                <div class="flex md:hidden bg-slate-100 p-0.5 rounded-lg">
+                    <button onclick="setMobileTab('edit')" id="tabEditBtn" class="px-3 py-1 rounded-md text-xs font-bold bg-white shadow text-slate-900">កែសម្រួល</button>
+                    <button onclick="setMobileTab('preview')" id="tabPreviewBtn" class="px-3 py-1 rounded-md text-xs font-bold text-slate-600">មើល A4</button>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
@@ -1473,7 +1473,11 @@
                             </label>
                             ${it.rowColor && it.rowColor !== '#ffffff' ? `<button onclick="updateItem(${idx}, 'rowColor', ''); renderItemEditorRows();" class="text-[10px] font-bold text-slate-500 hover:text-red-600 px-1 rounded border border-slate-200 bg-white" title="លុបពណ៌">✕</button>` : ''}
                         </div>
-                        <button onclick="removeItemRow(${idx})" class="text-xs font-bold text-red-500 hover:text-red-700">លុប (Remove)</button>
+                        <div class="flex items-center gap-1">
+                            <button onclick="moveItemRow(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed text-[11px] font-bold transition" title="រំកិលឡើងលើ (Move Up)">▲</button>
+                            <button onclick="moveItemRow(${idx}, 1)" ${idx === currentDoc.items.length - 1 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed text-[11px] font-bold transition" title="រំកិលចុះក្រោម (Move Down)">▼</button>
+                            <button onclick="removeItemRow(${idx})" class="ml-1 text-xs font-bold text-red-500 hover:text-red-700">លុប (Remove)</button>
+                        </div>
                     </div>
                     <div class="flex items-start gap-3">
                         <div class="shrink-0">
@@ -1543,6 +1547,17 @@
         function removeItemRow(idx) {
             if (currentDoc.items.length <= 1) return;
             currentDoc.items.splice(idx, 1);
+            renderItemEditorRows();
+            renderPreview();
+        }
+
+        function moveItemRow(idx, direction) {
+            if (!currentDoc || !currentDoc.items) return;
+            const targetIdx = idx + direction;
+            if (targetIdx < 0 || targetIdx >= currentDoc.items.length) return;
+            const temp = currentDoc.items[idx];
+            currentDoc.items[idx] = currentDoc.items[targetIdx];
+            currentDoc.items[targetIdx] = temp;
             renderItemEditorRows();
             renderPreview();
         }
